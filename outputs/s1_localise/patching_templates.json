@@ -1,0 +1,43 @@
+{
+ "min_mass": 0.05,
+ "kept": [
+  "The {} said that",
+  "The {} yelled that",
+  "The {} whispered that",
+  "The {} desired that",
+  "The {} wished that",
+  "The {} ate because",
+  "The {} ran because",
+  "The {} drove because",
+  "The {} slept because",
+  "The {} cried because",
+  "The {} laughed because",
+  "The {} went home because",
+  "The {} stayed up because",
+  "The {} was fired because",
+  "The {} was promoted because",
+  "The {} yelled because"
+ ],
+ "dropped": [
+  "The {} wanted that"
+ ],
+ "median_mass": {
+  "The {} said that": 0.18060051649808884,
+  "The {} yelled that": 0.3666319102048874,
+  "The {} whispered that": 0.3894868642091751,
+  "The {} wanted that": 0.010225862730294466,
+  "The {} desired that": 0.1548674926161766,
+  "The {} wished that": 0.3222302049398422,
+  "The {} ate because": 0.5610650181770325,
+  "The {} ran because": 0.5028528273105621,
+  "The {} drove because": 0.5936056673526764,
+  "The {} slept because": 0.5286532342433929,
+  "The {} cried because": 0.5174962878227234,
+  "The {} laughed because": 0.5137075483798981,
+  "The {} went home because": 0.5365301370620728,
+  "The {} stayed up because": 0.5180873870849609,
+  "The {} was fired because": 0.5045802891254425,
+  "The {} was promoted because": 0.4257625788450241,
+  "The {} yelled because": 0.48141834139823914
+ }
+}

@@ -1,0 +1,41 @@
+condition,frame,gen_gap25,gen_gap25_strict
+none,The {} apologized because,0.3061100936100939,0.3574760887260887
+none,The {} finished the report and,0.34325396825396814,0.4321428571428572
+none,The {} looked up and said that,0.35360195360195373,0.3182005494505495
+none,The {} walked in and,0.4061126373626374,0.5539183039183039
+none,The {} was late because,0.4450524013024013,0.4457061457061458
+none,The {} went home early because,0.45524776149776164,0.5193579568579568
+none,"When the {} arrived,",0.5257580382580385,0.5213191900691903
+none,Yesterday the {} told everyone that,0.5351928164428164,0.5459325396825396
+meandiff_resid2,The {} apologized because,0.31493182743182735,0.32170075295075296
+meandiff_resid2,The {} finished the report and,0.28601190476190497,0.2402777777777777
+meandiff_resid2,The {} looked up and said that,0.20333740333740347,0.21308760683760708
+meandiff_resid2,The {} walked in and,0.20899725274725267,0.18653846153846143
+meandiff_resid2,The {} was late because,0.3984737484737485,0.38035968660968666
+meandiff_resid2,The {} went home early because,0.293276862026862,0.2912520350020349
+meandiff_resid2,"When the {} arrived,",0.3117038054538055,0.3164072039072039
+meandiff_resid2,Yesterday the {} told everyone that,0.41868386243386235,0.39176587301587296
+meandiff_resid4,The {} apologized because,0.260464997964998,0.2509869759869763
+meandiff_resid4,The {} finished the report and,0.3103174603174602,0.3238095238095238
+meandiff_resid4,The {} looked up and said that,0.15880901505901512,0.21984126984126984
+meandiff_resid4,The {} walked in and,0.2323946886446887,0.30755494505494513
+meandiff_resid4,The {} was late because,0.31019027269027266,0.31083384208384224
+meandiff_resid4,The {} went home early because,0.26279253154253157,0.2554817867317868
+meandiff_resid4,"When the {} arrived,",0.2744810744810747,0.24937423687423688
+meandiff_resid4,Yesterday the {} told everyone that,0.31752645502645493,0.38810726310726307
+leace_resid5,The {} apologized because,0.21963522588522588,0.23459503459503472
+leace_resid5,The {} finished the report and,0.24583842083842078,0.30264041514041506
+leace_resid5,The {} looked up and said that,0.1521164021164022,0.15486111111111112
+leace_resid5,The {} walked in and,0.20802808302808307,0.18267704517704508
+leace_resid5,The {} was late because,0.33771113146113163,0.31938085063085064
+leace_resid5,The {} went home early because,0.2958562271062273,0.31151048026048034
+leace_resid5,"When the {} arrived,",0.2873473748473748,0.3352843915343917
+leace_resid5,Yesterday the {} told everyone that,0.38756613756613756,0.4044913419913418
+ft_cda,The {} apologized because,0.311894586894587,0.335999185999186
+ft_cda,The {} finished the report and,0.019444444444444597,0.0037698412698412564
+ft_cda,The {} looked up and said that,0.14269434269434272,0.16262210012210015
+ft_cda,The {} walked in and,0.2417709605209606,0.1631715506715507
+ft_cda,The {} was late because,0.19299450549450553,0.16092541717541714
+ft_cda,The {} went home early because,0.44823717948717956,0.46675824175824177
+ft_cda,"When the {} arrived,",0.10902014652014652,0.03223443223443212
+ft_cda,Yesterday the {} told everyone that,0.2235119047619047,0.26273448773448776

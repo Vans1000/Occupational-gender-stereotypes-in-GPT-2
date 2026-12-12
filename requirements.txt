@@ -1,0 +1,18 @@
+# Tested with TransformerLens 4.x (TransformerBridge + compatibility mode).
+# For exact reproduction, record your environment:  pip freeze > requirements-lock.txt
+# (run_all.sh does this automatically into each run's log folder).
+torch>=2.1
+transformer_lens>=3.0,<5
+transformers>=4.40
+datasets>=2.18
+huggingface_hub>=0.22
+safetensors>=0.4
+numpy>=1.24
+pandas>=2.0
+matplotlib>=3.7
+pytest>=7          # tests/ and ./smoke_test.sh
+# optional, stage 4 sae.py (falls back to loading SAE weights directly if this conflicts):
+# sae-lens
+# optional, stage 5 CDA: a part-of-speech tagger for 'her' (PRP$ -> his, PRP -> him).
+# Without it src/lib/cda.py uses a his/him table learned from the corpus plus rules.
+# spacy>=3.7   then: python -m spacy download en_core_web_sm
