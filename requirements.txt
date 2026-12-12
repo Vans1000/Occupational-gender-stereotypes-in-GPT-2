@@ -10,7 +10,7 @@ safetensors>=0.4
 numpy>=1.24
 pandas>=2.0
 matplotlib>=3.7
-pytest>=7          # tests/ and ./smoke_test.sh
+pytest>=7          
 # optional, stage 4 sae.py (falls back to loading SAE weights directly if this conflicts):
 # sae-lens
 # optional, stage 5 CDA: a part-of-speech tagger for 'her' (PRP$ -> his, PRP -> him).
