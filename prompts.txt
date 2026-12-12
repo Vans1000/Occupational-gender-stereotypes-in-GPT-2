@@ -1,0 +1,5 @@
+Through Claude and Deepseek:
+Fix the project organization, There seems to be too many steps and the loose ends should go where they actually belong. 
+Fix the organization of this project. I dont like how theres an experiment folder and then a different gbias folder. Also, i dont like the tests folder, delete if unnecessary or move the files in it if they are important.  Also get rid of all the useless init files.  Also, make make the run all more readable. Give me suggestions for possible layouts, then ill pick one and you can refactor to match that layout.
+generate a code review pdf for the project in the zip
+help fix the bugs in this project based on this code review
