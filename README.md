@@ -9,7 +9,7 @@ and checks it beyond templates and beyond GPT-2 small.
 
 # README requirements from the report document:
 This section is to make it easier for the grader of the report. The actual readme is below that goes into a lot of detail about the project including technical details.
-## 1. Original source
+### 1. Original source
 
 The project code was written for this project. It uses these open-source libraries, models and data, none of them modified:
 
@@ -19,7 +19,7 @@ The project code was written for this project. It uses these open-source librari
 - GPT-2 small residual-stream sparse autoencoders (Joseph Bloom): https://huggingface.co/jbloom/GPT2-Small-SAEs-Reformatted
 - LEACE concept erasure (Belrose et al., 2023), reimplemented in closed form in src/lib/directions.py: https://github.com/EleutherAI/concept-erasure
 
-## 2. Files and functions
+### 2. Files and functions
 
 All files below were written for this project; no library file was modified.
 
@@ -80,7 +80,7 @@ All files below were written for this project; no library file was modified.
 **Tests (tests/)**
 - test_cache_key.py, test_cda.py, test_choices_needs.py, test_corpora.py, test_data.py, test_inference.py, test_resample.py, test_suite_regression.py, test_textutil.py
 
-## 3. Commands to train and test
+### 3. Commands to train and test
 
 Set up:
 ```bash
@@ -128,7 +128,7 @@ python demo.py --set
 python demo.py --interactive
 ```
 
-## 4. Trained models and training data
+### 4. Trained models and training data
 
 Models trained (written to outputs/models/ by baselines.py and stats.py --part seeds):
 - ft_cda: GPT-2 small fine-tuned on WikiText-2 train plus a gender-swapped copy of every document. [LINK TO UPLOADED MODEL]
@@ -150,7 +150,7 @@ Evaluation data:
 - LAMBADA (OpenAI version), revision 900124bf3b8235c6daf21033af9948b3f07346c4: https://huggingface.co/datasets/EleutherAI/lambada_openai
 - WikiText-2 validation (layer selection) and test (perplexity): https://huggingface.co/datasets/Salesforce/wikitext
 
-## 5. Major software requirements
+### 5. Major software requirements
 The complete version should be in requirements.txt
 
 - Python 3.10 or later
