@@ -1,7 +1,7 @@
 outputs/cache/
 outputs/logs/
 outputs/run_manifest.jsonl
-outputs/models/
+
 .pytest_cache/
 __pycache__/
 .DS_Store

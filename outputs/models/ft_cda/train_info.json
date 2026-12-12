@@ -1,0 +1,14 @@
+{
+ "cda": true,
+ "steps": 2000,
+ "epochs": 0.8517887563884157,
+ "n_blocks": 18784,
+ "bs": 8,
+ "block": 256,
+ "lr": 5e-05,
+ "seed": 0,
+ "tokens": 4808813,
+ "n_docs": 1258,
+ "swap_method": "his/him table from the corpus (647 words) + rules",
+ "doc_split": "articles"
+}

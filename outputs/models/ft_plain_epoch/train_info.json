@@ -1,0 +1,14 @@
+{
+ "cda": false,
+ "steps": 1000,
+ "epochs": 0.8518794590565435,
+ "n_blocks": 9391,
+ "bs": 8,
+ "block": 256,
+ "lr": 5e-05,
+ "seed": 0,
+ "tokens": 2404169,
+ "n_docs": 629,
+ "swap_method": null,
+ "doc_split": "articles"
+}
