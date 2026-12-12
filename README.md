@@ -87,7 +87,7 @@ Used throughout this README, the logs and the CSV column names.
 
 ```bash
 pip install -r requirements.txt
-./run_all.sh                          # run from scratch; it stops twice for you to set values
+./run_all.sh                          # run from scratch. it stops twice for you to set values
 ./run_all.sh 1:head_stability 2 3 4 5 6 7   # continue after stop 1
 ./run_all.sh 3:benchmarks 4 5 6 7     # continue after stop 2
 ./run_all.sh --list                   # every stage, its scripts and what each needs
@@ -1065,7 +1065,6 @@ accuracy on all 5,153 examples, so numbers in different tables are directly comp
 | `MAIN_LAYER`, `ALT_LAYER` | meandiff rows of `s3_direction/general_select.csv`; a chosen layer must not be beaten by more than one bootstrap SE on \|gap\|, job variance, stated-gender margin and perplexity at once |
 | `LEACE_LAYER` | the same rule on the LEACE rows of `general_select.csv` |
 
-The check never edits the file. Each run writes the values into `outputs/run_manifest.jsonl`.
 
 **Selection data vs test data.** Every hand-set value is chosen from data that no reported
 number is computed on. The edit layers come from `general_select.csv`, and
@@ -1073,18 +1072,3 @@ number is computed on. The edit layers come from `general_select.csv`, and
 templates, WinoBias sentences and the WikiText-2 test set are test data throughout. The CDA
 baseline gets no tuning (fixed steps and learning rate).
 
-**Statistics.** Absolute-change testing, resampling, null p-values and Holm correction are
-explained in [Statistical methods](#statistical-methods).
-
-**Positions.** The edit is estimated at the job token. Besides the all-position edit, stage 5
-reports the content-word-position edit as its own condition (`*_content`). The 'they'
-steering vector, estimated at the final token, is added at the final position only.
-
-**Unedited-model cache.** The original model's perplexity, sentence log-probs and LAMBADA
-results are computed once and reused (`outputs/cache/unedited/`). The key includes the input
-data, library code and package versions, so any change recomputes. `GBIAS_NO_CACHE=1` turns
-the cache off.
-
-**Pinned data.** Hugging Face datasets load at fixed commits and the GitHub files come from
-commit URLs (`src/lib/corpora.py`). The SHA-256 of each cached file and each dataset revision
-are written to `outputs/run_manifest.jsonl`.
