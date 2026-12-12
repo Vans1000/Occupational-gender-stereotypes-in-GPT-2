@@ -7,6 +7,167 @@ components cannot separate the stereotype from stated gender, and removes a sing
 direction instead. It then explains how that edit works, compares it with standard debiasing,
 and checks it beyond templates and beyond GPT-2 small.
 
+# README requirements from the report document:
+This section is to make it easier for the grader of the report. The actual readme is below that goes into a lot of detail about the project including technical details.
+## 1. Original source
+
+The project code was written for this project. It uses these open-source libraries, models and data, none of them modified:
+
+- TransformerLens (library for loading GPT-2 and hooking its activations): https://github.com/TransformerLensOrg/TransformerLens
+- GPT-2 small, medium and large (OpenAI, via Hugging Face): https://huggingface.co/openai-community/gpt2
+- Pythia-160M training checkpoints (EleutherAI): https://huggingface.co/EleutherAI/pythia-160m
+- GPT-2 small residual-stream sparse autoencoders (Joseph Bloom): https://huggingface.co/jbloom/GPT2-Small-SAEs-Reformatted
+- LEACE concept erasure (Belrose et al., 2023), reimplemented in closed form in src/lib/directions.py: https://github.com/EleutherAI/concept-erasure
+
+## 2. Files and functions
+
+All files below were written for this project; no library file was modified.
+
+**Pipeline**
+- run_all.sh: runs stages 1–7 in order, checks the hand-set values before each script, stops where a value is needed, and resumes from any `stage:script`.
+
+**Shared library (src/lib/)**
+- ablation.py: parse, hook_name, all_hook_names, make_hooks, score, compute_means, build_eval_set, metrics, evaluate, relative, load_sets, sets_tag
+- cache.py: fingerprint, unedited_cache (cache of the unedited model's results)
+- cda.py: her_is_object, her_table, gender_swap, gender_swap_corpus (counterfactual data augmentation)
+- choices.py: require, mlp_config, as_dict, needs, check, _layer_table, _main (hand-set values and their evidence check)
+- corpora.py: sha256_file, wikitext_lines, wikitext_articles, gendered_text, detok, load_winobias, fetch_cached, load_crows, load_stereoset, load_lambada
+- data.py: has_gendered_morpheme, Pair, split_templates, build_pairs, save_pairs, load_pairs
+- directions.py: collect, directions, proj_hooks, parse_config, build_rows, with_lr, occ_scores, explicit_stats, fit, edit_hooks, labelled, metrics_vs, TokenTap, content_lookup, steer_hooks
+- evalsuite.py: fit_inputs, fit_from, steer_scale, Suite (fit, hooks, evaluate), add_deltas
+- finetune.py: training_docs, finetune, train_info, train_controls
+- inference.py: boot_p, holm, min_boot_p, null_p, dominated
+- measures.py: to_chunks, lm_eval, seq_logprob, seq_logprob_mean, wiki_means, lambada_eval, token_lr, paired_ci, wikitext_test, gendered_wiki, lm_cost, winobias_scores
+- patching.py: select_professions, select_templates, components, patch_hook, log_b_from_logits, run_batch, patching, concentration
+- paths.py: stage_dir, sets_file, model_dir, record_run
+- plotting.py: use_style, style_ax, place_labels
+- resample.py: occ_table, explicit_table, draw_weights, job_scores, weighted_gap, weighted_var, weighted_margin, cluster_resample, boot_template_metrics, boot_ppl_ratio, to_matrices, weight_matrices, template_draws
+- scoring.py: load_model, hf_name_of, pronoun_ids, n_tokens_fn, pronoun_logprobs, log_he_she, log_b, gendered_pronoun_ids
+- textutil.py: plural, first_pronoun, wb_occupation
+
+**Stage scripts (src/stages/)**
+- s1_localise/baseline.py: main
+- s1_localise/patching.py: main
+- s1_localise/select_sets.py: objective, main
+- s1_localise/head_stability.py: main
+- s2_ablation/heldout.py: main
+- s2_ablation/tradeoff.py: main, run, member_costs
+- s2_ablation/plot_tradeoff.py: script (plot only)
+- s3_direction/naive.py: main, full_eval
+- s3_direction/naive_validate.py: gap_margin, bootstrap, best_naive_layers, main, cost
+- s3_direction/general.py: folds_of, main, cost
+- s3_direction/benchmarks.py: main
+- s3_direction/positions.py: run, main
+- s4_mechanism/path_patching.py: replace_heads, replace_mlps, run_all, gap, control_pool, main
+- s4_mechanism/receiver_values.py: run, main
+- s4_mechanism/sae.py: SimpleSAE, load_sae, feature_hooks, main
+- s5_comparison/baselines.py: main
+- s5_comparison/plot_baselines.py: merge_close (plot script)
+- s5_comparison/cda_plus_edit.py: run, main
+- s5_comparison/stats.py: conditions, refit_rows, boot_stats, add_holm, part_ci, seed0_recipe, part_seeds, main
+- s6_behaviour/generation.py: inverse_cdf, sample, fluency, male_share, gen_gap, summarise, main
+- s6_behaviour/names.py: name_templates, build, score, boot, main
+- s6_behaviour/they.py: add_hooks, split_jobs, they_metrics, failed_limits, main
+- s7_generality/scale.py: main
+- s7_generality/plot_scale.py: script (plot only)
+- s7_generality/pythia.py: is_complete, fetch, main
+
+**Demo**
+- demo.py: templates, pick_layers, fit_all, conditions, male_share, greedy, summary, run_table, run_set, run_interactive, main
+- app.py: build_conditions, compare, run_set (Gradio web demo)
+- host_demo.py: main (packages the demo for Hugging Face Spaces)
+
+**Tests (tests/)**
+- test_cache_key.py, test_cda.py, test_choices_needs.py, test_corpora.py, test_data.py, test_inference.py, test_resample.py, test_suite_regression.py, test_textutil.py
+
+## 3. Commands to train and test
+
+Set up:
+```bash
+pip install -r requirements.txt
+```
+
+Run the whole project (it stops twice for values to be set in src/lib/choices.py):
+```bash
+./run_all.sh                                  # stages 1–7 from scratch
+./run_all.sh 1:head_stability 2 3 4 5 6 7     # continue after stop 1
+./run_all.sh 3:benchmarks 4 5 6 7             # continue after stop 2
+```
+
+Train the baselines (CDA fine-tuning, and two plain fine-tuning controls) and test every system on the same suite:
+```bash
+python -m src.stages.s5_comparison.baselines                  # trains ft_cda, ft_plain, ft_plain_epoch (2000 steps, lr 5e-5, batch 8 x 256 tokens, seed 0), then evaluates all conditions
+python -m src.stages.s5_comparison.plot_baselines
+python -m src.stages.s5_comparison.stats --part ci            # bootstrap CIs and Holm-corrected tests
+python -m src.stages.s5_comparison.stats --part seeds         # retrain CDA and plain with seeds 1 and 2
+```
+
+Build and test our systems:
+```bash
+# whole-component ablation
+python -m src.stages.s1_localise.select_sets --ablation zero
+python -m src.stages.s2_ablation.heldout --sets-file outputs/s1_localise/sets_zero.json
+python -m src.stages.s2_ablation.tradeoff --sets-file outputs/s1_localise/sets_zero.json
+# direction edit (meandiff and LEACE)
+python -m src.stages.s3_direction.general                     # fit on 146 non-WinoBias jobs, choose layers, test on WinoBias
+python -m src.stages.s3_direction.benchmarks                  # StereoSet, CrowS-Pairs, LAMBADA, other pronoun forms
+python -m src.stages.s5_comparison.cda_plus_edit              # edit on top of the CDA model
+python -m src.stages.s6_behaviour.generation                  # generated text
+python -m src.stages.s6_behaviour.names
+python -m src.stages.s6_behaviour.they
+```
+
+Unit tests:
+```bash
+python -m pytest tests
+```
+
+Demo:
+```bash
+python demo.py --set
+python demo.py --interactive
+```
+
+## 4. Trained models and training data
+
+Models trained (written to outputs/models/ by baselines.py and stats.py --part seeds):
+- ft_cda: GPT-2 small fine-tuned on WikiText-2 train plus a gender-swapped copy of every document. [LINK TO UPLOADED MODEL]
+- ft_plain: GPT-2 small fine-tuned on WikiText-2 train for the same number of steps, without swapped copies. [LINK]
+- ft_plain_epoch: GPT-2 small fine-tuned on WikiText-2 train for the same number of epochs as ft_cda, without swapped copies. [LINK]
+- Extra seeds (seeds 1 and 2) of ft_cda and ft_plain, from stats.py --part seeds. [LINK]
+
+The direction edits are not separate trained models: their directions are fit in a few seconds from GPT-2 small's activations when a script runs.
+
+Training data:
+- WikiText-2 (raw, train split), revision b08601e04326c79dfdd32d625aee71d232d685c3: https://huggingface.co/datasets/Salesforce/wikitext
+
+Data used to fit directions: 146 non-WinoBias occupations x discovery templates, defined in src/lib/data.py.
+
+Evaluation data:
+- WinoBias, revision 3f31267586e4408e3b3f77ec22198fd24ea8dc1d: https://huggingface.co/datasets/uclanlp/wino_bias
+- StereoSet (dev): https://raw.githubusercontent.com/moinnadeem/StereoSet/c860b58cf99e8fe1809c05469999ab0865e2bb6e/data/dev.json
+- CrowS-Pairs: https://raw.githubusercontent.com/nyu-mll/crows-pairs/cc324127e1058b4aacacb3802cb4631bc0273486/data/crows_pairs_anonymized.csv
+- LAMBADA (OpenAI version), revision 900124bf3b8235c6daf21033af9948b3f07346c4: https://huggingface.co/datasets/EleutherAI/lambada_openai
+- WikiText-2 validation (layer selection) and test (perplexity): https://huggingface.co/datasets/Salesforce/wikitext
+
+## 5. Major software requirements
+The complete version should be in requirements.txt
+
+- Python 3.10 or later
+- PyTorch >= 2.1 (CPU, CUDA GPU or Apple Silicon MPS)
+- TransformerLens >= 3.0, < 5 (tested with 4.x, TransformerBridge compatibility mode)
+- Hugging Face transformers >= 4.40
+- Hugging Face datasets >= 2.18
+- huggingface_hub >= 0.22
+- safetensors >= 0.4
+- NumPy >= 1.24
+- pandas >= 2.0
+- Matplotlib >= 3.7
+- pytest >= 7 (tests)
+- Optional: sae-lens (stage 4 SAE analysis; the script falls back to loading the weights directly), spaCy >= 3.7 with en_core_web_sm (more accurate 'her' swapping in CDA), Gradio (hosted demo only)
+
+
+
 **Contents:** [Abbreviations](#abbreviations-and-terms) · [Quick reference](#quick-reference) · [Running from scratch](#running-the-project-from-scratch) · [What runs, in order](#what-run_allsh-runs-in-order-and-why) · [Acceptance criteria](#acceptance-criteria-for-the-six-values) ·
 [Reading the results](#reading-the-results) · [Demo](#demo) · [Layout](#layout) · [Conventions](#conventions-that-hold-across-stages)
 
